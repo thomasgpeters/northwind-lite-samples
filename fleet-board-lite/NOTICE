@@ -1,0 +1,27 @@
+Fleet Board Lite
+Copyright (c) 2026 Imagery Business Systems, LLC.
+
+HOW THIS SOFTWARE IS LICENSED
+  Two licences apply, by file, and every source file says which one in its first lines (SPDX-License-Identifier). The same rule is used in every Imagery
+  application: a source file that includes Wt is GPL-2.0-only, every other file is MIT. scripts/copyright.py checks it.
+
+  GPL-2.0-only   src/main.cpp, src/BoardApp.*, src/ThemePicker.*: the files that include Wt. This code is linked with Wt, which is GPL-2.0-only, so the
+                 web program as a whole is distributed under the GNU General Public License version 2 only (file LICENSE).
+  MIT            everything else (file LICENSE-MIT): the database layer (src/Database.*, src/Fleet.h), the tests, the scripts and the themes.
+                 Anyone may reuse these files in their own program under the MIT terms; only the combined Wt program is GPL.
+
+OPENSSL LINKING EXCEPTION
+  As a special exception, the copyright holders give permission to link this program with the OpenSSL library (or a modified version of it that uses the
+  same licence as OpenSSL), and to distribute the linked executables. You must obey the GNU General Public License in all respects for all of the code
+  used other than OpenSSL. This is the same exception Wt itself carries. (This program is built without SSL.)
+
+SOURCE CODE (GPL-2.0 section 3)
+  The complete source of this program is in this repository, together with the Dockerfile that names the Wt version it is built with. Wt:
+  https://www.webtoolkit.eu/ (GPL-2.0-only with the OpenSSL exception, or a commercial licence from Emweb).
+
+COMPONENTS
+  Wt        GPL-2.0-only with OpenSSL exception (or commercial, from Emweb); downloaded and built by the Dockerfile
+  SQLite    public domain; used from the system library
+  Bootstrap MIT; it is part of Wt's resources
+
+This file is a plain statement of how we license our own work, not legal advice.

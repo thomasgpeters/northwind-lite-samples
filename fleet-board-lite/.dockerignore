@@ -1,0 +1,7 @@
+.git
+build/
+data/
+docroot/resources
+tests/e2e
+docs
+*.md

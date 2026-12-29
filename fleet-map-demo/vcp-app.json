@@ -1,0 +1,6 @@
+{
+  "name": "Fleet Map Demo",
+  "type": "vite-react",
+  "port": 4173,
+  "description": "Made-up trucks driving real Texas interstate routes on an edge-to-edge map. No back end."
+}

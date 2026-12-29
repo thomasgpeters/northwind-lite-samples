@@ -1,0 +1,14 @@
+# One service, one named volume. `docker compose down` keeps the data; `docker compose down -v` deletes it.
+services:
+  board:
+    build: .
+    image: fleet-board-lite
+    ports:
+      - "8080:8080"
+    environment:
+      PORT: "8080"
+    volumes:
+      - board-data:/data
+    restart: unless-stopped
+volumes:
+  board-data:

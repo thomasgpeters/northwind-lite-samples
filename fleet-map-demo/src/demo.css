@@ -1,0 +1,99 @@
+/* Look of the demo. Edge to edge: the map fills the screen, the small cards respect the
+   phone's notch and home bar through the safe-area insets. */
+:root {
+  --demo-glass: rgba(11, 22, 32, 0.72);
+  --demo-text: #f1f5f9;
+  --demo-muted: #94a3b8;
+  --demo-accent: #38bdf8;
+  --demo-live: #22c55e;
+  --demo-font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+html, body, #root { height: 100%; margin: 0; background: #0b1620; }
+
+.demo { position: fixed; inset: 0; overflow: hidden; font-family: var(--demo-font); color: var(--demo-text); }
+.demo__map { position: absolute; inset: 0; background: #0b1620; }
+
+/* cross-fade between the backgrounds */
+.leaflet-pane.leaflet-sat-pane, .leaflet-pane.leaflet-street-pane { transition: opacity 1.6s ease; }
+.demo--satellite .leaflet-street-pane { opacity: 0; }
+.demo--street .leaflet-sat-pane { opacity: 0; }
+
+.demo__scrim {
+  position: absolute; left: 0; right: 0; top: 0; z-index: 500; pointer-events: none;
+  height: calc(env(safe-area-inset-top, 0px) + 90px);
+  background: linear-gradient(to bottom, rgba(11, 22, 32, 0.55), transparent);
+}
+
+.demo__brand {
+  position: absolute; z-index: 600; left: 16px; top: calc(env(safe-area-inset-top, 0px) + 14px);
+  display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 17px; letter-spacing: 0.01em;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
+.demo__live { width: 10px; height: 10px; border-radius: 50%; background: var(--demo-live); box-shadow: 0 0 0 0 var(--demo-live); animation: live 2s infinite; }
+.demo__tag { font-weight: 600; font-size: 11px; color: var(--demo-text); background: rgba(255, 255, 255, 0.16); padding: 3px 8px; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.06em; }
+@keyframes live { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); } 100% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
+
+.demo__card {
+  position: absolute; z-index: 600; left: 16px; right: 16px; max-width: 360px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 28px);
+  padding: 12px 16px; border-radius: 16px; background: var(--demo-glass);
+  -webkit-backdrop-filter: blur(14px) saturate(150%); backdrop-filter: blur(14px) saturate(150%);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); transition: transform 0.5s ease;
+}
+.demo__truck { font-size: 12px; font-weight: 700; color: var(--demo-accent); letter-spacing: 0.08em; }
+.demo__lane { font-size: 18px; font-weight: 600; margin-top: 2px; }
+.demo__card:not(.demo__card--on) .demo__lane { margin: 0; font-weight: 500; }
+.demo__figures { display: flex; gap: 18px; margin-top: 6px; color: var(--demo-muted); font-size: 13px; }
+.demo__figures b { color: var(--demo-text); font-size: 17px; font-variant-numeric: tabular-nums; }
+
+.demo__credit {
+  position: absolute; z-index: 600; right: 6px; bottom: calc(env(safe-area-inset-bottom, 0px) + 4px);
+  font-size: 9px; color: #e2e8f0; background: rgba(0, 0, 0, 0.35); padding: 1px 5px; border-radius: 4px;
+}
+
+/* trucks */
+.truck { position: relative; }
+.truck__arrow {
+  position: absolute; left: -11px; top: -11px; width: 22px; height: 22px; border-radius: 50%;
+  display: grid; place-items: center; background: #0ea5e9; border: 2px solid #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
+.truck__arrow svg { width: 12px; height: 12px; fill: #fff; }
+.truck__tag {
+  position: absolute; left: 14px; top: -9px; white-space: nowrap; font: 700 10px/1 var(--demo-font);
+  color: #fff; background: rgba(11, 22, 32, 0.75); padding: 3px 6px; border-radius: 6px;
+}
+.truck--focus .truck__arrow { background: #f97316; transform-origin: center; width: 28px; height: 28px; left: -14px; top: -14px; }
+.truck--focus .truck__arrow::after {
+  content: ""; position: absolute; inset: -8px; border-radius: 50%; border: 2px solid #f97316; animation: ping 1.8s infinite; 
+}
+.truck--focus .truck__tag { background: #f97316; left: 18px; }
+@keyframes ping { 0% { transform: scale(0.6); opacity: 1; } 100% { transform: scale(1.8); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo__live, .truck--focus .truck__arrow::after { animation: none; }
+}
+
+/* the offline map (offlineMap.ts): water is the map's background, land and roads are drawn */
+.demo__map.leaflet-container { background: #06121e; } /* beats leaflet.css */
+.demo__tag--offline { background: rgba(249, 115, 22, 0.85); }
+.offline-city { position: relative; }
+.offline-city span {
+  position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%;
+  background: #cbd5e1; box-shadow: 0 0 0 2px rgba(12, 34, 54, 0.8);
+}
+.offline-city b {
+  position: absolute; left: 7px; top: -8px; white-space: nowrap;
+  font: 600 11px/1 var(--demo-font); color: #a9bccd; text-shadow: 0 1px 2px #06121e, 0 0 4px #06121e;
+}
+.offline-city--r1 b { font-size: 13px; color: #dbe5ee; }
+.offline-city--r3 b { font-size: 10px; }
+
+/* shown only if the app fails to start (ErrorScreen.tsx) */
+.demo-fatal {
+  position: fixed; inset: 0; z-index: 10000; padding: calc(env(safe-area-inset-top, 0px) + 24px) 24px 24px;
+  background: #0b1620; color: #f1f5f9; font-family: var(--demo-font); overflow: auto;
+}
+.demo-fatal h1 { font-size: 20px; margin: 0 0 8px; }
+.demo-fatal p { color: #94a3b8; margin: 0 0 12px; }
+.demo-fatal pre { white-space: pre-wrap; font-size: 12px; background: rgba(255, 255, 255, 0.06); padding: 12px; border-radius: 8px; }

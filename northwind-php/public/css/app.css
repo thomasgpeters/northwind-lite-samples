@@ -1,0 +1,51 @@
+/* Layout and type. The colors are in themes.css. */
+body { background: var(--page); color: var(--ink); --bs-border-color: var(--line); }
+h1 { font-size: 1.6rem; margin: 0; }
+h2 { font-size: 1rem; margin: 0 0 1rem; }
+a { color: var(--go); }
+:root[data-theme="dark"] main a:not(.btn) { color: var(--mark); }
+main:focus { outline: none; }
+.soft { color: var(--soft); }
+.top { background: var(--top); color: var(--top-ink); border-bottom: 1px solid var(--line); padding: .6rem 0; }
+.brand { font-weight: 700; font-size: 1.1rem; color: inherit; text-decoration: none; }
+.top nav a { color: inherit; text-decoration: none; padding: .35rem .7rem; border-radius: .4rem; }
+.top nav a:hover, .top nav a[aria-current] { background: var(--top-on); }
+.btn-go, .btn-go:hover, .btn-go:focus-visible { background: var(--go); color: var(--go-ink); }
+.btn-go:hover { filter: brightness(1.1); }
+.btn-line { border: 1px solid var(--line); color: var(--ink); background: var(--card); }
+.btn-line:hover { border-color: var(--soft); color: var(--ink); }
+.panel { background: var(--card); border: 1px solid var(--line); border-radius: .6rem; padding: 1.1rem; height: 100%; }
+.form-control, .form-select { background-color: var(--card); color: var(--ink); border-color: var(--line); }
+.form-control::placeholder { color: var(--soft); }
+.table { --bs-table-bg: transparent; --bs-table-color: var(--ink); --bs-table-border-color: var(--line); margin: 0; vertical-align: middle; }
+.table th { --bs-table-color: var(--soft); font-weight: 500; font-size: .85rem; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.figure { display: block; font-size: 1.9rem; font-weight: 600; line-height: 1.2; }
+.status::before { content: "●"; margin-right: .4rem; }
+.status.shipped, .status.received, .status.fine { color: var(--good); }
+.status.late, .status.reorder { color: var(--bad); }
+.status.late::before, .status.reorder::before { content: "▲"; }
+.status.open { color: var(--wait); }
+.status.open::before { content: "○"; }
+.status.ended { color: var(--soft); }
+.status.ended::before { content: "–"; }
+.tile a { display: block; margin-top: .3rem; }
+.message { border: 1px solid var(--bad); color: var(--bad); border-radius: .4rem; padding: .6rem .8rem; }
+.message.good { border-color: var(--good); color: var(--good); }
+
+/* Charts */
+.columns { display: grid; grid-template-columns: repeat(12, 1fr); height: 210px; border-bottom: 1px solid var(--line); }
+.columns button { all: unset; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; }
+.columns i { width: min(24px, 70%); background: var(--mark); border-radius: 4px 4px 0 0; }
+.columns button:hover i, .columns button:focus-visible i { filter: brightness(1.2); }
+.columns button:focus-visible { outline: 2px solid var(--mark); }
+.columns b { font-size: .78rem; font-weight: 500; margin-bottom: .2rem; white-space: nowrap; }
+.months { display: grid; grid-template-columns: repeat(12, 1fr); text-align: center; font-size: .78rem; color: var(--soft); padding-top: .3rem; }
+.bar { display: grid; grid-template-columns: 11rem 1fr; gap: .8rem; align-items: center; padding: .42rem 0; font-size: .9rem; }
+.bar span { display: flex; align-items: center; gap: .5rem; font-variant-numeric: tabular-nums; }
+.bar i { height: 16px; background: var(--mark); border-radius: 0 4px 4px 0; flex: none; }
+.tip { position: fixed; background: var(--ink); color: var(--page); padding: .3rem .6rem; border-radius: .3rem; font-size: .85rem; pointer-events: none; transform: translate(-50%, -130%); white-space: nowrap; }
+@media (max-width: 40rem) {
+  .bar { grid-template-columns: 7rem 1fr; }
+  .months span:nth-child(even), .columns b { visibility: hidden; }
+}

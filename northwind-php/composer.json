@@ -1,0 +1,13 @@
+{
+    "name": "imagery/northwind-php",
+    "description": "Northwind Traders order desk, the VCP Lite sample in PHP",
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "php": ">=8.1",
+        "ext-pdo_sqlite": "*"
+    },
+    "autoload": {
+        "psr-4": { "Northwind\\": "src/" }
+    }
+}

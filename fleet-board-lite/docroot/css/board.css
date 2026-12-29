@@ -1,0 +1,44 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. */
+/* SPDX-License-Identifier: MIT */
+/* Layout of the fleet board. Colors come only from the tokens a theme file defines
+   (css/themes/*.css): base, light, dark and colorful. Nothing here names a color. */
+body { background: var(--board-page); color: var(--board-text); }
+
+.board-bar {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    background: var(--board-header); color: var(--board-header-text);
+}
+.board-brand { font-weight: 600; font-size: 1.15rem; }
+.board-tag {
+    font-size: 0.75rem; padding: 0.1rem 0.5rem; border-radius: 999px;
+    border: 1px solid var(--board-header-text); opacity: 0.8;
+}
+.board-bar .board-theme { margin-left: auto; width: auto; }
+
+.board-page { max-width: 62rem; margin: 1rem auto; padding: 0 1rem; }
+.board-page .nav-tabs .nav-link { color: var(--board-text); }
+.board-page .nav-tabs .nav-link.active { background: var(--board-card); border-color: var(--board-line); color: var(--board-accent); }
+.board-page .tab-content, .board-page .tab-content > div {
+    background: var(--board-card); border: 1px solid var(--board-line); border-top: 0;
+    padding: 0.75rem 1rem 1rem; border-radius: 0 0 0.5rem 0.5rem;
+}
+
+.board-table { color: var(--board-text); --bs-table-bg: transparent; --bs-table-color: var(--board-text); }
+.board-table td, .board-table th { border-color: var(--board-line); vertical-align: middle; }
+.board-form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; align-items: center; }
+.board-field { display: inline-block; }
+.board-form .btn-primary { background: var(--board-accent); border-color: var(--board-accent); }
+
+.board-notice { display: block; margin-bottom: 0.75rem; padding: 0.5rem 0.75rem; }
+.board-status { font-weight: 600; }
+.board-status-open { color: var(--board-warning); }
+.board-status-assigned { color: var(--board-accent); }
+.board-status-delivered { opacity: 0.7; }
+.board-label { font-weight: 600; }
+.board-hint { display: block; margin-top: 0.75rem; opacity: 0.8; font-size: 0.9rem; }
+
+@media (max-width: 40rem) {
+    .board-table { font-size: 0.85rem; }
+    .board-field { width: 100% !important; }
+}

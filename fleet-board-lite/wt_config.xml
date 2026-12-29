@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!-- Wt settings for the fleet board. One program serves every session, so all of them share the one
+     database connection: do not switch to dedicated-process sessions. -->
+<server>
+  <application-settings location="*">
+    <head-matter>
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+    </head-matter>
+    <session-timeout>600</session-timeout>
+  </application-settings>
+</server>

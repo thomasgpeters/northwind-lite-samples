@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fleet board (Python)</title>
+  <link rel="stylesheet" href="{{ url_for("static", filename="bootstrap.min.css") }}">
+</head>
+<body class="container py-4">
+  <h1 class="h3">Fleet board <small class="text-muted">Python, Flask and SQLite</small></h1>
+  {% if notice %}<div class="alert alert-info py-2" id="notice">{{ notice }}</div>{% endif %}
+  <table class="table table-sm" id="trucks">
+    <thead><tr><th>Unit</th><th>Make and model</th><th>Status</th></tr></thead>
+    <tbody>{% for t in trucks %}<tr><td>{{ t.unit }}</td><td>{{ t.model }}</td><td>{{ t.status }}</td></tr>{% endfor %}</tbody>
+  </table>
+  <form method="post" action="{{ url_for('add_truck') }}" class="row g-2 mb-4">
+    <div class="col-auto"><input name="unit" class="form-control" placeholder="Unit, e.g. T-201" required></div>
+    <div class="col-auto"><input name="model" class="form-control" placeholder="Make and model"></div>
+    <div class="col-auto"><button class="btn btn-primary">Add truck</button></div>
+  </form>
+  <p class="text-muted small" id="data">Database file {{ data_file }} · started {{ starts }} time{{ '' if starts|int == 1 else 's' }} · {{ trucks|length }} trucks</p>
+</body>
+</html>

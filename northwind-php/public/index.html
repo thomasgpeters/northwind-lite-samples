@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="base">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northwind Traders</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/bootstrap/bootstrap.min.css">
+<link rel="stylesheet" href="/css/themes.css">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/js/theme.js"></script>
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+<header class="top">
+  <div class="container-xl d-flex flex-wrap align-items-center gap-3">
+    <a class="brand" href="#dashboard">Northwind Traders</a>
+    <nav aria-label="Main" class="d-flex flex-wrap gap-1">
+      <a href="#dashboard">Dashboard</a>
+      <a href="#orders">Orders</a>
+      <a href="#customers">Customers</a>
+      <a href="#products">Products</a>
+      <a href="#purchasing">Purchasing</a>
+    </nav>
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <label class="small" for="theme">Theme</label>
+      <select id="theme" class="form-select form-select-sm w-auto">
+        <option value="base">Base</option><option value="light">Light</option>
+        <option value="dark">Dark</option><option value="colorful">Colorful</option>
+      </select>
+      <a class="btn btn-go btn-sm" href="#new">New order</a>
+    </div>
+  </div>
+</header>
+<main id="view" class="container-xl py-4" tabindex="-1"></main>
+<div id="tip" class="tip" role="status" hidden></div>
+</body>
+</html>

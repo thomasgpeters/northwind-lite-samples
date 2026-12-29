@@ -1,0 +1,33 @@
+/* The colors of each theme, and nothing else. app.css uses only these names. */
+:root {
+  color-scheme: light;
+  --page: #f5f6f8;   --card: #ffffff;    --line: #e2e4e9;
+  --ink: #191919;    --soft: #5f6368;    --mark: #257de0;
+  --top: #ffffff;    --top-ink: #191919; --top-on: #e8f0fb;
+  --go: #1e6bc4;     --go-ink: #ffffff;
+  --good: #0a7a2f;   --bad: #b3261e;     --wait: #7a5200;
+}
+:root[data-theme="light"] { --page: #ffffff; --line: #d9dce1; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #111111;   --card: #191919;    --line: #333333;
+  --ink: #efefef;    --soft: #a6a6a6;    --mark: #338ced;
+  --top: #191919;    --top-ink: #efefef; --top-on: #26364a;
+  --go: #2b74c4;     --go-ink: #ffffff;
+  --good: #5fd07f;   --bad: #ff9a92;     --wait: #f0bf5c;
+}
+:root[data-theme="colorful"] {
+  --page: #fdf3e7;   --card: #ffffff;    --line: #f0dcc2;
+  --top: #6a2c91;    --top-ink: #ffffff; --top-on: #8a4bb2;
+  --go: #c2410c;     --go-ink: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="base"] {
+    color-scheme: dark;
+    --page: #111111;   --card: #191919;    --line: #333333;
+    --ink: #efefef;    --soft: #a6a6a6;    --mark: #338ced;
+    --top: #191919;    --top-ink: #efefef; --top-on: #26364a;
+    --go: #2b74c4;     --go-ink: #ffffff;
+    --good: #5fd07f;   --bad: #ff9a92;     --wait: #f0bf5c;
+  }
+}

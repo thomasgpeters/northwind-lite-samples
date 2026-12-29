@@ -1,0 +1,12 @@
+/* Copyright (c) 2026 Imagery Business Systems, LLC. */
+/* SPDX-License-Identifier: MIT */
+:root {
+    --board-page: #fff6e8;
+    --board-text: #2b2140;
+    --board-header: #7a2fb5;
+    --board-header-text: #ffffff;
+    --board-card: #ffffff;
+    --board-line: #f0c98f;
+    --board-accent: #e0457b;
+    --board-warning: #d97706;
+}
