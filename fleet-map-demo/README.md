@@ -15,7 +15,8 @@ In VCP, click **Deploy App**, choose the GitHub source, and enter:
 | Field | Enter |
 |---|---|
 | App Name | Fleet Map Demo |
-| Repository | `thomasgpeters/fleet-map-demo` |
+| Repository | `thomasgpeters/northwind-lite-samples` |
+| Folder | `fleet-map-demo` |
 | Branch | `main` |
 
 Then choose **Vite + React** (port **4173**), click **Review**, then **Build & Run**. When it runs, **Open App** shows the trucks.

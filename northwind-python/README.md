@@ -14,7 +14,7 @@ and **Purchasing** lets you receive it. The rules are SQL in `data/purchasing.sq
 | Port | `PORT` (VCP sets it to the port in step 2; 8000 by default) |
 | Data | `DATA_DIR` (`/data` in VCP, a volume that is kept), the file `northwind.db` |
 
-Deploy it with VCP Lite: **Deploy App**, repository `thomasgpeters/northwind-python`, branch `main`. VCP chooses **Python**.
+Deploy it with VCP Lite: **Deploy App**, repository `thomasgpeters/northwind-lite-samples`, folder `northwind-python`, branch `main`. VCP chooses **Python**.
 Run it by hand: `pip install -r requirements.txt && python app.py` (port 8000).
 
 | | |

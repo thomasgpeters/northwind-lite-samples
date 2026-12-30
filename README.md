@@ -19,6 +19,11 @@ so you can see what changes from one language to the next, and what does not.
 
 ## Deploying a sample from this repository
 
-A sample is a folder, and VCP Lite deploys from the root of a repository. Until the wizard has a "folder in the repository" field
-(VCP backlog L27), deploy from the sample's own repository (`thomasgpeters/<folder>`), which stays until then. Or download this
-repository, open the folder, and zip it to a `.vcpapp` file for **In an app file on this computer**.
+1. In VCP Lite, open **Deploy App** and enter the repository `thomasgpeters/northwind-lite-samples`.
+2. VCP shows the samples as buttons. Click one: VCP fills in the folder and the name, and finds the type and the port.
+3. Click **Deploy**, then **Open App**.
+
+If your VCP Lite has no **Folder (optional)** field, it is an older version: update it first.
+
+**Without GitHub:** click **Code**, **Download ZIP**, open the folder, and compress the folder of one sample. In **Deploy App**, choose
+**App file** and that `.zip`. The ending `.vcpapp` works too: it is the same kind of file.
