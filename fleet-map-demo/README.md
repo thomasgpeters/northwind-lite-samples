@@ -15,10 +15,11 @@ In VCP, click **Deploy App**, choose the GitHub source, and enter:
 | Field | Enter |
 |---|---|
 | App Name | Fleet Map Demo |
-| Repository | `thomasgpeters/fleet-map-demo` |
+| Repository | `thomasgpeters/northwind-lite-samples` |
+| Folder | `fleet-map-demo` |
 | Branch | `main` |
 
-Then choose **Vite + React** (port **4173**), click **Review**, then **Build & Run**. When it runs, **Open App** shows the trucks.
+VCP finds the type **Vite + React** and the port **4173**. Click **Deploy**. When it runs, **Open App** shows the trucks.
 `vcp-app.json` holds the same answers for the file route. VCP builds with Node 20; the demo builds there (checked with Node 20.20.2).
 
 ## Quick start
